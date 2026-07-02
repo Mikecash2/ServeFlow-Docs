@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ServeFlow — Dashboard Mockup</title>
+<style>
+  :root{
+    --sf-bg:#FFFFFF; --sf-surface:#F7F7F8; --sf-surface-raised:#FFFFFF;
+    --sf-border:#E5E5E8; --sf-text-primary:#101012; --sf-text-secondary:#6B6B70;
+    --sf-brand-600:#4F46E5; --sf-brand-500:#6366F1; --sf-brand-100:#E0E1FC;
+    --sf-success-500:#16A34A; --sf-warning-500:#D97706; --sf-danger-500:#DC2626; --sf-info-500:#0284C7;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--sf-surface); color:var(--sf-text-primary);
+    font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  }
+  .app{display:grid; grid-template-columns:240px 1fr; min-height:100vh;}
+  .sidebar{background:var(--sf-surface-raised); border-right:1px solid var(--sf-border); padding:24px 16px;}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:600; font-size:16px; margin-bottom:28px;}
+  .brand .logo{width:28px; height:28px; border-radius:8px; background:linear-gradient(135deg,var(--sf-brand-600),var(--sf-brand-500));}
+  .nav{display:flex; flex-direction:column; gap:2px;}
+  .nav a{
+    display:flex; align-items:center; gap:10px; padding:9px 12px; border-radius:8px;
+    color:var(--sf-text-secondary); text-decoration:none; font-size:14px; font-weight:500;
+  }
+  .nav a.active{background:var(--sf-brand-100); color:var(--sf-brand-600);}
+  .main{padding:28px 32px;}
+  .topbar{display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;}
+  .topbar h1{font-size:22px; font-weight:600; margin:0;}
+  .topbar .sub{color:var(--sf-text-secondary); font-size:13px; margin-top:2px;}
+  .btn{
+    background:var(--sf-brand-600); color:#fff; border:none; padding:9px 16px; border-radius:10px;
+    font-size:13px; font-weight:600; cursor:pointer;
+  }
+  .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:20px;}
+  .card{
+    background:var(--sf-surface-raised); border:1px solid var(--sf-border); border-radius:16px;
+    padding:18px; box-shadow:0 1px 2px rgba(16,16,18,0.04);
+  }
+  .stat-label{font-size:12px; color:var(--sf-text-secondary); font-weight:500; text-transform:uppercase; letter-spacing:.03em;}
+  .stat-value{font-size:28px; font-weight:600; margin-top:6px;}
+  .stat-trend{font-size:12px; margin-top:4px; font-weight:500;}
+  .trend-up{color:var(--sf-success-500);}
+  .trend-down{color:var(--sf-danger-500);}
+  .row{display:grid; grid-template-columns:2fr 1fr; gap:16px;}
+  .card h3{font-size:14px; font-weight:600; margin:0 0 14px 0;}
+  .assignment{
+    display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--sf-border);
+    font-size:13px;
+  }
+  .assignment:last-child{border-bottom:none;}
+  .avatar{width:30px; height:30px; border-radius:50%; background:var(--sf-brand-100); color:var(--sf-brand-600);
+    display:flex; align-items:center; justify-content:center; font-weight:600; font-size:12px;}
+  .badge{
+    font-size:11px; font-weight:600; padding:3px 8px; border-radius:999px; margin-left:auto;
+  }
+  .badge-ok{background:#DCFCE7; color:var(--sf-success-500);}
+  .badge-warn{background:#FEF3C7; color:var(--sf-warning-500);}
+  .badge-gap{background:#FEE2E2; color:var(--sf-danger-500);}
+  .ai-card{
+    background:linear-gradient(180deg, rgba(2,132,199,0.06), rgba(2,132,199,0.02));
+    border:1px solid rgba(2,132,199,0.25);
+  }
+  .ai-item{display:flex; gap:8px; font-size:13px; padding:8px 0; align-items:flex-start;}
+  .ai-item .dot{width:6px; height:6px; border-radius:50%; background:var(--sf-info-500); margin-top:6px; flex-shrink:0;}
+  .progress-bar{height:8px; background:var(--sf-border); border-radius:99px; overflow:hidden; margin-top:8px;}
+  .progress-fill{height:100%; background:var(--sf-brand-500);}
+  .timeline{display:flex; justify-content:space-between; margin-top:10px; position:relative;}
+  .timeline::before{content:""; position:absolute; top:9px; left:0; right:0; height:2px; background:var(--sf-border);}
+  .tl-point{display:flex; flex-direction:column; align-items:center; gap:6px; position:relative; z-index:1; font-size:11px; color:var(--sf-text-secondary);}
+  .tl-dot{width:18px; height:18px; border-radius:50%; background:var(--sf-surface-raised); border:2px solid var(--sf-success-500); display:flex; align-items:center; justify-content:center; font-size:10px; color:var(--sf-success-500);}
+  .tl-dot.pending{border-color:var(--sf-border); color:transparent;}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo"></div> ServeFlow</div>
+    <nav class="nav">
+      <a class="active">Dashboard</a>
+      <a>Services</a>
+      <a>Volunteers</a>
+      <a>Ministries</a>
+      <a>Equipment</a>
+      <a>Checklists</a>
+      <a>Messages</a>
+      <a>Analytics</a>
+      <a>Calendar</a>
+    </nav>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1>Good morning, Michael</h1>
+        <div class="sub">Grace Chapel · Main Campus · Sunday Service, 6 Jul 2026</div>
+      </div>
+      <button class="btn">+ New Service</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="stat-label">Coverage</div>
+        <div class="stat-value">92%</div>
+        <div class="stat-trend trend-up">▲ 4% vs last week</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Availability Submitted</div>
+        <div class="stat-value">78%</div>
+        <div class="stat-trend trend-down">▼ 6% vs last week</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Setup Progress</div>
+        <div class="stat-value">6/9</div>
+        <div class="progress-bar"><div class="progress-fill" style="width:67%"></div></div>
+      </div>
+      <div class="card">
+        <div class="stat-label">Equipment Alerts</div>
+        <div class="stat-value" style="color:var(--sf-danger-500)">2</div>
+        <div class="stat-trend" style="color:var(--sf-text-secondary)">1 critical, 1 medium</div>
+      </div>
+    </div>
+
+    <div class="row" style="margin-bottom:16px;">
+      <div class="card">
+        <h3>Today's Assignments</h3>
+        <div class="assignment"><div class="avatar">JM</div> John M. — Camera 2 <span class="badge badge-ok">Confirmed</span></div>
+        <div class="assignment"><div class="avatar">SK</div> Sarah K. — Sound Engineer <span class="badge badge-ok">Confirmed</span></div>
+        <div class="assignment"><div class="avatar">DT</div> David T. — Lighting <span class="badge badge-warn">Pending</span></div>
+        <div class="assignment"><div class="avatar">—</div> Ushering (Lead) <span class="badge badge-gap">Coverage gap</span></div>
+
+        <h3 style="margin-top:20px;">Service Timeline</h3>
+        <div class="timeline">
+          <div class="tl-point"><div class="tl-dot">✓</div>Setup</div>
+          <div class="tl-point"><div class="tl-dot">✓</div>Soundcheck</div>
+          <div class="tl-point"><div class="tl-dot pending"></div>Doors</div>
+          <div class="tl-point"><div class="tl-dot pending"></div>Service</div>
+          <div class="tl-point"><div class="tl-dot pending"></div>De-rig</div>
+        </div>
+      </div>
+
+      <div class="card ai-card">
+        <h3>AI Recommendations</h3>
+        <div class="ai-item"><div class="dot"></div>Ushering (Lead) has a coverage gap — Ade N. is available and hasn't served in 5 weeks.</div>
+        <div class="ai-item"><div class="dot"></div>David T. has served 4 consecutive weeks — consider rotating him out next week.</div>
+        <div class="ai-item"><div class="dot"></div>2 volunteers haven't submitted availability for next Sunday — deadline is tomorrow.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="card">
+        <h3>Recent Activity</h3>
+        <div class="assignment">Sarah K. checked in — 8:42 AM</div>
+        <div class="assignment">Fault reported: Wireless Mic 3 — battery not holding charge</div>
+        <div class="assignment">Setup checklist: Stage — 6/6 items complete</div>
+      </div>
+      <div class="card">
+        <h3>Weather · Sun 6 Jul</h3>
+        <div class="stat-value" style="font-size:22px;">☀️ 24°C</div>
+        <div class="sub" style="margin-top:4px;">Clear — good for outdoor overflow seating</div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
